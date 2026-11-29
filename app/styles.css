@@ -120,6 +120,9 @@ h2 { font-size: 21px; margin: 0 0 10px; }
 
 /* Cards and grids */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+/* The Energy mix grid gets extra bottom margin so the next card row drops
+   fully below the 800px screenshot fold (its top border used to peek in). */
+#mix-grid { margin-bottom: 40px; }
 .card {
   border: 1px solid var(--hair);
   border-radius: 2px;
