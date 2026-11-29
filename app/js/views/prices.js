@@ -55,7 +55,7 @@ export function render() {
         </div>
       </div>
     </section>
-    <section class="card"><h2>Verified Swiss gross wages</h2>
+    <section class="card"><h2>Swiss gross wages, 2024</h2>
       <p class="note">The median gross monthly wage for a full-time job was <strong>${fmtChf(WAGES.medianMonthly)}</strong> in 2024 — up from CHF 6,788 in 2022. With consumer prices up 1.5% on the year, a wage that rose less than that bought less in October 2026 than a year earlier.</p>
       <div class="seg" role="group" aria-label="Wage view">
         <button data-wage="dist" class="active">Distribution</button>

@@ -2,8 +2,8 @@
 // and the greenhouse-gas inventory. The electricity mix can be read in
 // shares or in terawatt-hours, with one toggle.
 
-import { ELECTRICITY, GHG, GHG_SERIES } from '../data/energy.js';
-import { donutChart, columnChart, stackedMixBars } from '../charts/bars.js';
+import { ELECTRICITY, GHG, GHG_SERIES, GHG_SECTORS } from '../data/energy.js';
+import { donutChart, columnChart, barChart } from '../charts/bars.js';
 
 function sourceNote(text) {
   return `<p class="source">Source: ${text}</p>`;
@@ -23,7 +23,7 @@ export function render() {
     ${statTile('67.5 TWh', 'Electricity generated', '2025 · SFOE · −16.7% vs 2024')}
     ${statTile('55.5%', 'From hydropower', '37.5 TWh · 2025 · SFOE')}
     ${statTile('94.7%', 'Low-carbon electricity', '2025 · SFOE')}
-    ${statTile('43.0 Mt', 'Greenhouse gases', 'CO₂e · 2024 · FOEN · −19% vs 1990')}
+    ${statTile('40.1 Mt', 'Greenhouse gases', 'CO₂e · 2024 · FOEN · −27.3% vs 1990')}
   </div>
   <div class="seg" role="group" aria-label="Mix units">
     <button data-unit="pct" class="active">Share %</button>
@@ -50,7 +50,7 @@ export function render() {
     </section>
   </div>
   <section class="card"><h2>The 2030 and 2050 goals</h2>
-    <p>The revised CO₂ Act commits Switzerland to cut greenhouse-gas emissions to 50% below 1990 levels by 2030 — 26.6 million tonnes, against 43.0 in 2024. The Climate and Innovation Act, approved by 59.1% of voters in June 2023 and in force since 1 January 2025, writes the 2050 net-zero target into law.</p>
+    <p>The revised CO₂ Act commits Switzerland to cut greenhouse-gas emissions to 50% below 1990 levels by 2030 — 26.6 million tonnes, against 40.1 in 2024. The Climate and Innovation Act, approved by 59.1% of voters in June 2023 and in force since 1 January 2025, writes the 2050 net-zero target into law.</p>
     ${sourceNote('Federal Office for the Environment (FOEN); SFOE')}
   </section>`;
 }
@@ -61,16 +61,13 @@ function renderMix(unit) {
   grid.innerHTML = `
     <section class="card"><h2>Electricity mix, 2025</h2>
       ${donutChart(ELECTRICITY.mix2025.map((m) => ({ label: m.label, value: m.value, color: m.color, twh: m.twh })), { center: '67.5', centerLabel: 'TWh generated 2025', unit })}
-      <p class="note">Generation fell 16.7% after the record 2024 — a dry year for hydropower (48.3 → 37.5 TWh). Solar kept growing to 11.8% of generation.</p>
+      <p class="note">Generation fell 16.7% after the record 2024 — a dry year for hydropower (48.3 → 37.5 TWh). Solar kept growing to 11.8% of generation. Low-carbon: 95.6% in 2024, 94.7% in 2025.</p>
       ${sourceNote('Swiss Federal Office of Energy (SFOE), electricity balance 2025')}
     </section>
-    <section class="card"><h2>Electricity mix, 2024 vs 2025</h2>
-      ${stackedMixBars([
-        { year: 2025, parts: ELECTRICITY.mix2025 },
-        { year: 2024, parts: ELECTRICITY.mix2024 },
-      ], { unit })}
-      <p class="note">Hydropower fell 48.3 → 37.5 TWh in the dry year; solar grew 6.0 → 8.0 TWh. Low-carbon: 95.6% in 2024, 94.7% in 2025.</p>
-      ${sourceNote('Swiss Federal Office of Energy (SFOE), electricity balances 2024 and 2025')}
+    <section class="card"><h2>Greenhouse gases by sector, 2024</h2>
+      ${barChart(GHG_SECTORS.map((s) => ({ label: s.label, value: s.value, valueLabel: s.value.toFixed(1) + ' Mt', color: s.color })), { labelWidth: 190, rowHeight: 36 })}
+      <p class="note">Total 40.1 Mt CO₂e in 2024, excluding land use and international aviation &amp; shipping (5.5 Mt). Transport is the largest single source.</p>
+      ${sourceNote('Federal Office for the Environment (FOEN), greenhouse-gas inventory, April 2026')}
     </section>`;
 }
 

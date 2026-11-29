@@ -43,8 +43,8 @@ export function render() {
   <p class="lede">Switzerland passed 9.1 million residents in 2025 — and for the first time, the country has more people over 65 than under 20.</p>
   <div class="tiles">
     ${statTile('9,127,100', 'Permanent residents', '31 Dec 2025 · FSO')}
-    ${statTile(AGE_2025.under20Pct.toFixed(2) + '%', 'Under 20', fmt(AGE_2025.under20) + ' · 31 Dec 2025')}
-    ${statTile(AGE_2025.over65Pct.toFixed(2) + '%', '65 and over', fmt(AGE_2025.over65) + ' · 31 Dec 2025')}
+    ${statTile(AGE_2025.under20Pct.toFixed(2) + '%', 'Under 20', (AGE_2025.under20 / 1e6).toFixed(2) + 'm · Dec 2025 · FSO')}
+    ${statTile(AGE_2025.over65Pct.toFixed(2) + '%', '65 and over', (AGE_2025.over65 / 1e6).toFixed(2) + 'm · Dec 2025 · FSO')}
     ${statTile('43.9', 'Median age, years', '2025 · UN')}
   </div>
   <div class="grid-2">

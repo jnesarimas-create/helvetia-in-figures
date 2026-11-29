@@ -73,7 +73,7 @@ export function render() {
       <p><a href="#/demographics"><strong>Demographics</strong></a><br><span class="note">9.13 million people, the age turning point, four languages</span></p>
       <p><a href="#/economy"><strong>Economy &amp; labour</strong></a><br><span class="note">GDP, jobs, and the two unemployment measures</span></p>
       <p><a href="#/prices"><strong>Prices &amp; wages</strong></a><br><span class="note">Inflation at 1.5% and your own personal rate</span></p>
-      <p><a href="#/energy"><strong>Energy &amp; climate</strong></a><br><span class="note">67.5 TWh of electricity, 43.0 Mt of greenhouse gases</span></p>
+      <p><a href="#/energy"><strong>Energy &amp; climate</strong></a><br><span class="note">67.5 TWh of electricity, 40.1 Mt of greenhouse gases</span></p>
     </section>
   </div>`;
 }
