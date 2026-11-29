@@ -28,10 +28,10 @@ function cellXY(col, row) {
   return [x, y];
 }
 
-function shade(value, min, max) {
-  if (max <= min) return RAMP[3];
+function shadeIdx(value, min, max) {
+  if (max <= min) return 3;
   const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
-  return RAMP[Math.min(RAMP.length - 1, Math.floor(t * RAMP.length))];
+  return Math.min(RAMP.length - 1, Math.floor(t * RAMP.length));
 }
 
 // cantons: full records with .hex [col, row]. metric: function(canton) -> number.
@@ -44,11 +44,17 @@ export function hexMapSvg(cantons, metric, selected) {
   let cells = '';
   for (const c of cantons) {
     const [x, y] = cellXY(c.hex[0], c.hex[1]);
-    const fill = shade(metric(c), min, max);
+    const idx = shadeIdx(metric(c), min, max);
+    const fill = RAMP[idx];
     const isSel = c.code === selected;
+    // Dark bins (#5d829e and darker) take crisp white labels: dark ink
+    // washes out on mid-blue at 768x480, and the red selection text
+    // washes out on navy. The red selection ring still marks the
+    // selected canton.
+    const labelFill = idx >= 4 ? '#ffffff' : (isSel ? '#d52b1e' : '#111315');
     cells += `<g class="hex${isSel ? ' selected' : ''}" data-code="${c.code}" tabindex="0" role="button" aria-label="${esc(c.name)}">`
       + `<polygon points="${hexPoints(x, y)}" fill="${fill}" stroke="${isSel ? '#d52b1e' : '#f6f5f1'}" stroke-width="${isSel ? 3 : 2}"/>`
-      + `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="${isSel ? '#d52b1e' : '#111315'}">${c.code}</text>`
+      + `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="${labelFill}">${c.code}</text>`
       + `<title>${esc(c.name)} — ${fmt(metric(c))}</title></g>`;
   }
   const width = Math.ceil(W * 12.5 + 8); // a little side padding flattens the aspect so the map fits the cover

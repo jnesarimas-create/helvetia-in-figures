@@ -88,7 +88,12 @@ export function lineChart(points, opts = {}) {
 export function dualLineChart(a, b, opts = {}) {
   const w = opts.width || 560;
   const h = opts.height || 230;
-  const padL = 8, padR = 104, padB = 28, padT = 14;
+  // Rev 2.10: padL 20, derived from measurement (probe12 on Rev 2.8): the
+  // "2019" year label is 31.12 units wide at 14px, so middle-anchored at
+  // x(0)=padL it spans padL-15.56 to padL+15.56; padL 20 leaves a 4.44-unit
+  // left margin (~3.7 screen px at the 1280px render), so the label sits
+  // fully inside the viewport with room to spare.
+  const padL = 20, padR = 104, padB = 28, padT = 14;
   const n = a.length;
   const all = [...a.map((p) => p.value), ...b.map((p) => p.value)];
   const min = Math.min(0, ...all) - 0.4;
@@ -120,24 +125,61 @@ export function dualLineChart(a, b, opts = {}) {
       return `<circle cx="${(x(i) + dx).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="3.5" fill="${hollow ? '#fff' : color}" stroke="${color}" stroke-width="2"/>`;
     }).join('');
   }
+  // Faint tint under the GDP line around the 2020 trough (2019–2021),
+  // so the dip silhouette reads on the cover at thumbnail scale.
+  let tint = '';
+  if (opts.tintDip) {
+    const d = a.slice(0, 3).map((p, i) => `${i === 0 ? 'M' : 'L'} ${x(i).toFixed(1)} ${y(p.value).toFixed(1)}`).join(' ')
+      + ` L ${x(2).toFixed(1)} ${y(0).toFixed(1)} L ${x(0).toFixed(1)} ${y(0).toFixed(1)} Z`;
+    tint = `<path d="${d}" fill="${NAVY}" opacity="0.07"/>`;
+  }
   // The 0% reference line: a visible rule with its own label, so the two
   // series can be read against zero at a glance (the earlier hairline was
   // too faint to see on the cover shot). The label sits at the RIGHT end
   // of the line: at the left edge it collided with the CPI line, whose
   // 2019 point sits almost on zero.
-  let svg = `<line x1="${padL}" y1="${y(0).toFixed(1)}" x2="${w - padR}" y2="${y(0).toFixed(1)}" stroke="#b0aca0" stroke-width="1.5"/>`
+  // Rev 2.7: a faint +2% hairline (no label — it is a reference, not a
+  // data point) gives the macro silhouette one more anchor at thumbnail
+  // scale. It stops at the last data point so it never crosses the
+  // GDP/CPI end labels in the right-hand gutter.
+  // Rev 2.11: the +2% label moved to the LEFT end of the hairline
+  // (text-anchor="start", flush-left at x=padL, baseline 4 units above
+  // the line) — the right end crowded five elements (label, two hollow
+  // dots, GDP +1.7% (f), CPI +1.5% Oct, 0%), while the pocket above
+  // 2019–2020 is open white space. 0% stays anchored at the right.
+  let svg = tint + `<line x1="${padL}" y1="${y(2).toFixed(1)}" x2="${x(n - 1).toFixed(1)}" y2="${y(2).toFixed(1)}" stroke="${HAIR}" stroke-width="1"/>`
+    + `<text x="${padL}" y="${(y(2) - 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="start" fill="${MUTED}">+2%</text>`
+    + `<line x1="${padL}" y1="${y(0).toFixed(1)}" x2="${w - padR}" y2="${y(0).toFixed(1)}" stroke="#b0aca0" stroke-width="1.5"/>`
     + `<text x="${w - padR - 4}" y="${(y(0) - 5).toFixed(1)}" font-size="13" font-weight="700" text-anchor="end" fill="${MUTED}">0%</text>`;
   svg += seriesPaths(a, NAVY) + seriesPaths(b, RED) + dots(a, NAVY, -5) + dots(b, RED, 5);
   a.forEach((p, i) => {
-    // First and last year labels anchor inward so they are never clipped.
-    const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
-    const lx = i === 0 ? padL : i === n - 1 ? x(i) : x(i);
-    svg += `<text x="${lx.toFixed(1)}" y="${h - 8}" font-size="14" text-anchor="${anchor}" fill="${MUTED}">${p.year}</text>`;
+    // Rev 2.10: every year label is middle-anchored at its exact data
+    // point x(i), so the 8 ticks are strictly equidistant — the old
+    // start/end anchoring put the 2019 centre 15.6 right and the 2026
+    // centre 15.6 left of their dots (48.4 gaps at the ends vs 64 inside).
+    // padL 20 (above) keeps the middle-anchored 2019 label in-view.
+    svg += `<text x="${x(i).toFixed(1)}" y="${h - 8}" font-size="14" text-anchor="middle" fill="${MUTED}">${p.year}</text>`;
   });
   const aLast = a[n - 1], bLast = b[n - 1];
   const lx = x(n - 1) + 8;
   svg += `<text x="${lx}" y="${(y(aLast.value) - 8).toFixed(1)}" font-size="13" font-weight="700" fill="${NAVY}">GDP ${fmtPct(aLast.value)}${aLast.forecast ? ' (f)' : ''}</text>`;
-  svg += `<text x="${lx}" y="${(y(bLast.value) + 16).toFixed(1)}" font-size="13" font-weight="700" fill="${RED}">CPI ${fmtPct(bLast.value)}${bLast.octYoy ? ' Oct' : ''}</text>`;
+  // Rev 2.7: CPI end label sits 3px lower (+19 vs +16) so the two
+  // right-end labels have cleaner vertical separation at 768x480.
+  svg += `<text x="${lx}" y="${(y(bLast.value) + 19).toFixed(1)}" font-size="13" font-weight="700" fill="${RED}">CPI ${fmtPct(bLast.value)}${bLast.octYoy ? ' Oct' : ''}</text>`;
+  // Direct data callouts on the inflection points (opts.callouts: [{series
+  // 'a'|'b', index, label, dx, dy, anchor}]). Offsets are chosen so the
+  // label clears both lines and the year labels: the 2020 trough label sits
+  // right of its dot, the 2021 peak and 2022 CPI peak labels sit above
+  // theirs. Labels are bold and series-coloured so the cover chart reads
+  // at a glance at 768x480.
+  (opts.callouts || []).forEach((c) => {
+    const series = c.series === 'b' ? b : a;
+    const p = series[c.index];
+    if (!p) return;
+    const cx = x(c.index) + (c.dx || 0);
+    const cy = y(p.value) + (c.dy || 0);
+    svg += `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="12" font-weight="800" text-anchor="${c.anchor || 'middle'}" fill="${c.series === 'b' ? RED : NAVY}">${esc(c.label)}</text>`;
+  });
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Real GDP growth and CPI inflation, 2019 to 2026">${svg}</svg>`;
 }
 

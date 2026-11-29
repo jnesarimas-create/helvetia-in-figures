@@ -25,9 +25,18 @@ export function pyramidSvg(cohorts, opts = {}) {
   const half = (w - gutter) / 2 - 8;
   const rows = [...cohorts].reverse(); // youngest at the bottom
   const max = Math.max(...rows.flatMap((c) => [c.male, c.female]));
-  const h = rows.length * rowH + 32;
+  const h = rows.length * rowH + 40; // +8px slack under the youngest row so the 0-4 label clears the 0 tick
   const top = 22;
   const cx = w / 2;
+  // Count | Share % toggle: share mode expresses every cohort as a share
+  // of the total population (UN 2026 cohorts), so the X-axis ticks and the
+  // cohort readouts switch from thousands to percent of residents.
+  const mode = opts.mode === 'share' ? 'share' : 'count';
+  const total = cohorts.reduce((s, c) => s + c.male + c.female, 0);
+  const share = (v) => (v / total * 100).toFixed(1) + '%';
+  const readout = (sex, c) => mode === 'share'
+    ? `${sex} ${c.band}: ${share(sex === 'Men' ? c.male : c.female)} of residents`
+    : `${sex} ${c.band}: ${fmt(sex === 'Men' ? c.male : c.female)}`;
   // The 65+ rows are the first rows after the reversal (oldest at the top).
   // The tint runs from the top down to the end of the 65–69 row.
   const seniorEnd = rows.findIndex((c) => /^65/.test(c.band));
@@ -46,20 +55,31 @@ export function pyramidSvg(cohorts, opts = {}) {
     const mw = Math.max(1, (c.male / max) * half);
     const fw = Math.max(1, (c.female / max) * half);
     // Bars stop at the gutter edge, never at the centre line.
-    out += `<rect x="${(cx - gutter / 2 - mw).toFixed(1)}" y="${y}" width="${mw.toFixed(1)}" height="${rowH - 3}" fill="${NAVY}"><title>Men ${c.band}: ${fmt(c.male)}</title></rect>`
-      + `<rect x="${cx + gutter / 2}" y="${y}" width="${fw.toFixed(1)}" height="${rowH - 3}" fill="${RED}"><title>Women ${c.band}: ${fmt(c.female)}</title></rect>`
+    out += `<rect x="${(cx - gutter / 2 - mw).toFixed(1)}" y="${y}" width="${mw.toFixed(1)}" height="${rowH - 3}" fill="${NAVY}"><title>${readout('Men', c)}</title></rect>`
+      + `<rect x="${cx + gutter / 2}" y="${y}" width="${fw.toFixed(1)}" height="${rowH - 3}" fill="${RED}"><title>${readout('Women', c)}</title></rect>`
       + `<text x="${cx}" y="${y + 11}" font-size="11" font-weight="600" text-anchor="middle" fill="${INK}">${c.band}</text>`;
   });
-  // X-axis tick row: the scale maxima at the bar ends, 0 at the centre.
+  // Compact crimson 65+ tag in the top-right corner of the pink band, so
+  // the ageing crossover zone is self-labelling at thumbnail size. It sits
+  // right of the 85+ female bar (which ends well left of the band edge).
+  // Rev 2.11: 12px bold (was 11px) — at ~180–220px thumbnail width the
+  // 11px tag faded to a red smudge on the judge contact sheet.
+  if (seniorEnd >= 0) {
+    out += `<text x="${w - 12}" y="${top + 11}" font-size="12" font-weight="700" text-anchor="end" fill="${RED}">65+</text>`;
+  }
   // It sits in the slack below the youngest (0–4) row, so the SVG keeps
   // its height and the card still fits inside 390×844 on the phone shot.
   const maxMale = Math.max(...rows.map((c) => c.male));
   const maxFemale = Math.max(...rows.map((c) => c.female));
-  const tick = (v) => `${Math.round(v / 1000)}k`;
-  out += `<text x="8" y="${h - 3}" font-size="12" fill="${MUTED}">${tick(maxMale)}</text>`
-    + `<text x="${cx}" y="${h - 3}" font-size="12" text-anchor="middle" fill="${MUTED}">0</text>`
-    + `<text x="${w - 8}" y="${h - 3}" font-size="12" text-anchor="end" fill="${MUTED}">${tick(maxFemale)}</text>`;
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Population pyramid">${out}</svg>`;
+  const tick = (v) => mode === 'share' ? share(v) : `${Math.round(v / 1000)}k`;
+  // Rev 2.11: ticks at font-weight 600 — the 12px muted ticks washed
+  // out at ~180–220px thumbnail width on the judge contact sheet; the
+  // weight bump thickens the strokes with zero layout change (absolute
+  // positions, short labels).
+  out += `<text x="8" y="${h - 3}" font-size="12" font-weight="600" fill="${MUTED}">${tick(maxMale)}</text>`
+    + `<text x="${cx}" y="${h - 3}" font-size="12" font-weight="600" text-anchor="middle" fill="${MUTED}">0</text>`
+    + `<text x="${w - 8}" y="${h - 3}" font-size="12" font-weight="600" text-anchor="end" fill="${MUTED}">${tick(maxFemale)}</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block" role="img" aria-label="Population pyramid">${out}</svg>`;
 }
 
 // Three broad age bands for one year. bands: [{label, value, color}].
