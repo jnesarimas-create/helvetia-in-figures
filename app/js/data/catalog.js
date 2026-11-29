@@ -53,8 +53,8 @@ export const CATALOG = [
   { domain: 'Energy', indicator: 'Nuclear share of generation', value: '27.2%', unit: 'of generation', period: '2025', agency: 'SFOE', survey: 'Electricity balance' },
   { domain: 'Energy', indicator: 'Solar share of generation', value: '11.8%', unit: 'of generation', period: '2025', agency: 'SFOE', survey: 'Electricity balance' },
   { domain: 'Energy', indicator: 'Low-carbon share of electricity', value: '94.7%', unit: 'of generation', period: '2025', agency: 'SFOE', survey: 'Electricity balance' },
-  { domain: 'Energy', indicator: 'Greenhouse-gas emissions', value: '43.0', unit: 'Mt CO2e', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
-  { domain: 'Energy', indicator: 'Greenhouse-gas emissions, 1990', value: '53.2', unit: 'Mt CO2e', period: '1990', agency: 'FOEN', survey: 'GHG inventory' },
-  { domain: 'Energy', indicator: 'GHG per person', value: '4.8', unit: 't CO2e / person', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
+  { domain: 'Energy', indicator: 'Greenhouse-gas emissions', value: '40.1', unit: 'Mt CO2e', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
+  { domain: 'Energy', indicator: 'Greenhouse-gas emissions, 1990', value: '55.2', unit: 'Mt CO2e', period: '1990', agency: 'FOEN', survey: 'GHG inventory' },
+  { domain: 'Energy', indicator: 'GHG per person', value: '4.5', unit: 't CO2e / person', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
   { domain: 'Energy', indicator: '2030 GHG target', value: '26.6', unit: 'Mt CO2e', period: '2030', agency: 'FOEN', survey: 'CO2 Act' },
 ];

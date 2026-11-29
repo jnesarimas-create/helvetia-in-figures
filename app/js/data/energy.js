@@ -25,18 +25,34 @@ export const ELECTRICITY = {
 };
 
 // FOEN greenhouse-gas inventory, April 2026 (years 1990-2024, excl. LULUCF).
+// Verified against the primary source: FOEN National Inventory Document 2026
+// (bafu.admin.ch) — 2024 total excl. LULUCF is 40,111 kt CO2e (40.1 Mt),
+// 4.5 t per person, 27.3% below 1990; FOEN press release 13 Apr 2026.
+// The earlier 43.0 Mt / -19% / 1990 53.2 Mt figures were the previous
+// inventory vintage (2020 total, mislabeled as 2024) — corrected here.
 export const GHG = {
-  total2024: 43.0, // Mt CO2-equivalent, 2024
-  total1990: 53.2, // Mt CO2-equivalent, 1990 baseline
-  target2030: 26.6, // Mt, -50% vs 1990 (CO2 Act)
-  perCapita2024: 4.8, // tonnes CO2e per person
+  total2024: 40.1, // Mt CO2-equivalent, 2024, excl. LULUCF (FOEN NID 2026)
+  total1990: 55.2, // Mt CO2-equivalent, 1990 baseline (40.1 is 27.3% below it)
+  target2030: 26.6, // Mt, published 2030 target (CO2 Act, -50% vs 1990)
+  perCapita2024: 4.5, // tonnes CO2e per person (FOEN NID 2026)
   co2Only2024: 33.7, // Mt CO2, World Bank 2024
-  changeVs1990: -19, // percent
+  changeVs1990: -27.3, // percent, FOEN press release 13 Apr 2026
 };
+
+// Greenhouse gases by sector, 2024 (FOEN press release 13 Apr 2026):
+// transport 13.4, industry 8.9, buildings 8.8 Mt CO2e. The remaining 9.0 Mt
+// is agriculture, waste and other sources (residual to the 40.1 Mt total).
+// International aviation and shipping (5.5 Mt) is excluded from the total.
+export const GHG_SECTORS = [
+  { label: 'Transport', value: 13.4, color: '#1c3d5a' },
+  { label: 'Industry', value: 8.9, color: '#266d7a' },
+  { label: 'Buildings', value: 8.8, color: '#c27d1a' },
+  { label: 'Agriculture, waste & other', value: 9.0, color: '#4e545c' },
+];
 
 // Trajectory points, all verified: 1990 baseline, 2024 inventory, 2030 target.
 export const GHG_SERIES = [
-  { year: 1990, value: 53.2, label: '53.2 Mt' },
-  { year: 2024, value: 43.0, label: '43.0 Mt' },
+  { year: 1990, value: 55.2, label: '55.2 Mt' },
+  { year: 2024, value: 40.1, label: '40.1 Mt' },
   { year: 2030, value: 26.6, label: '26.6 Mt target' },
 ];
