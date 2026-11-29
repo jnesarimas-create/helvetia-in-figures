@@ -20,6 +20,7 @@ let bandYear = 2025;
 let sortKey = 'pop2024';
 let sortDir = -1;
 let filterText = '';
+let pyramidMode = 'count';
 
 function cantonRows() {
   const q = filterText.trim().toLowerCase();
@@ -48,8 +49,11 @@ export function render() {
     ${statTile('43.9', 'Median age, years', '2025 · UN')}
   </div>
   <div class="grid-2">
-    <section class="card"><h2>Population pyramid, 2026</h2>
-      ${pyramidSvg(PYRAMID_2026)}
+    <section class="card"><div class="card-head"><h2>Population pyramid, 2026</h2>
+      <div class="seg mini" role="group" aria-label="Pyramid units">
+        <button data-pyr="count" class="active">Count</button><button data-pyr="share">Share %</button>
+      </div></div>
+      <div id="pyramid-wrap">${pyramidSvg(PYRAMID_2026)}</div>
       <p class="note">Five-year cohorts, 1 July 2026, youngest at the bottom; tinted rows are 65+.</p>
       ${sourceNote('UN World Population Prospects 2024, medium-variant projection')}
     </section>
@@ -94,6 +98,13 @@ export function render() {
   ${sourceNote('Federal Statistical Office (FSO), official estimates at 31 Dec 2024; areas from FSO')}`;
 }
 
+function drawPyramid() {
+  const el = document.getElementById('pyramid-wrap');
+  if (!el) return;
+  el.innerHTML = pyramidSvg(PYRAMID_2026, { mode: pyramidMode });
+  document.querySelectorAll('[data-pyr]').forEach((b) => b.classList.toggle('active', b.dataset.pyr === pyramidMode));
+}
+
 function drawBands() {
   const band = AGE_BANDS.find((b) => b.year === bandYear);
   const el = document.getElementById('agebands');
@@ -114,6 +125,13 @@ function cantonCsv() {
 }
 
 export function wire() {
+  document.querySelectorAll('[data-pyr]').forEach((b) => {
+    b.addEventListener('click', () => {
+      pyramidMode = b.dataset.pyr;
+      drawPyramid();
+    });
+  });
+  drawPyramid();
   document.querySelectorAll('.seg [data-year]').forEach((b) => {
     b.addEventListener('click', () => {
       bandYear = Number(b.dataset.year);

@@ -33,10 +33,10 @@ export function render() {
   <h1>Switzerland in numbers</h1>
   <p class="lede">The latest official figures, each with its source and year.</p>
   <div class="tiles">
-    ${statTile('9,127,100', 'Permanent residents', '+0.8% YoY · 31 Dec 2025 · FSO')}
-    ${statTile('3.0%', 'Registered unemployment', 'Oct 2026 · SECO · jobless +4.3% YoY')}
-    ${statTile('+1.5%', 'Consumer prices, year on year', 'Oct 2026 · FSO · up from +1.0% in Sep')}
-    ${statTile('CHF 805bn', 'GDP, nominal', '2024 · FSO · +1.5% real growth')}
+    ${statTile('9,127,100', 'Permanent residents', '<span class="delta-up">+0.8% YoY</span> · 31 Dec 2025 · FSO')}
+    ${statTile('3.0%', 'Registered unemployment', 'Oct 2026 · SECO · <span class="delta-down">jobless +4.3% YoY</span>')}
+    ${statTile('+1.5%', 'Consumer prices, year on year', 'Oct 2026 · FSO · <span class="delta-down">up from +1.0% in Sep</span>')}
+    ${statTile('CHF 805bn', 'GDP, nominal', '2024 · FSO · <span class="delta-up">+1.5% real growth</span>')}
   </div>
   <div class="grid-2">
     <section class="card">
@@ -45,7 +45,7 @@ export function render() {
         <div class="seg" role="group" aria-label="Map measure">
           <button data-metric="pop" class="active">Population</button>
           <button data-metric="density">Density</button>
-          <button data-metric="growth">Growth 2020–2024</button>
+          <button data-metric="growth">Growth ’20–’24</button>
         </div>
         <div class="ramp-legend" aria-label="Colour scale: low to high"><span>Low</span><span class="ramp-bar"><i style="background:#e9e6dd"></i><i style="background:#b3c3d2"></i><i style="background:#1c3d5a"></i></span><span>High</span></div>
       </div>
@@ -54,12 +54,16 @@ export function render() {
       ${sourceNote('Federal Statistical Office (FSO), official estimates at 31 Dec 2024')}
     </section>
     <section class="card"><h2>Growth vs inflation, 2019–2026</h2>
-      ${dualLineChart(MACRO.gdp, MACRO.cpi, { height: 195 })}
+      ${dualLineChart(MACRO.gdp, MACRO.cpi, { height: 202, tintDip: true, callouts: [
+        { series: 'a', index: 1, label: '−2.4%', dx: 8, dy: 5, anchor: 'start' },
+        { series: 'a', index: 2, label: '+4.2%', dx: 0, dy: -11, anchor: 'middle' },
+        { series: 'b', index: 3, label: '+2.8%', dx: 0, dy: -12, anchor: 'middle' },
+      ] })}
       <dl class="facts">
-        <div><dt>Real GDP growth, 2025</dt><dd>+1.3%</dd></div>
-        <div><dt>Growth forecast, 2026</dt><dd>+1.7% (SECO Expert Group, Sep 2026)</dd></div>
-        <div><dt>CPI, annual average 2025</dt><dd>+0.2%</dd></div>
-        <div><dt>CPI, October 2026</dt><dd>+1.5% year on year</dd></div>
+        <div><dt><span class="dot" style="background:#1c3d5a"></span>Real GDP growth, 2025</dt><dd>+1.3%</dd></div>
+        <div><dt><span class="dot" style="background:#1c3d5a"></span>Growth forecast, 2026</dt><dd>+1.7% (SECO Expert Group, Sep 2026)</dd></div>
+        <div><dt><span class="dot" style="background:#d52b1e"></span>CPI, annual average 2025</dt><dd>+0.2%</dd></div>
+        <div><dt><span class="dot" style="background:#d52b1e"></span>CPI, October 2026</dt><dd>+1.5% year on year</dd></div>
       </dl>
       <p class="note">Dashed: the 2026 growth figure is a forecast; the 2026 CPI point is the October rate, not an annual average.</p>
       ${sourceNote('FSO, national accounts and Consumer Price Index; SECO Expert Group')}
