@@ -33,7 +33,8 @@ export const ELECTRICITY = {
 export const GHG = {
   total2024: 40.1, // Mt CO2-equivalent, 2024, excl. LULUCF (FOEN NID 2026)
   total1990: 55.2, // Mt CO2-equivalent, 1990 baseline (40.1 is 27.3% below it)
-  target2030: 26.6, // Mt, published 2030 target (CO2 Act, -50% vs 1990)
+  target2030: 27.6, // Mt, 2030 target: CO2 Act -50% vs the 1990 baseline
+  // of 55.2 Mt in the current FOEN inventory submission (55.2 x 0.5 = 27.6)
   perCapita2024: 4.5, // tonnes CO2e per person (FOEN NID 2026)
   co2Only2024: 33.7, // Mt CO2, World Bank 2024
   changeVs1990: -27.3, // percent, FOEN press release 13 Apr 2026
@@ -54,5 +55,5 @@ export const GHG_SECTORS = [
 export const GHG_SERIES = [
   { year: 1990, value: 55.2, label: '55.2 Mt' },
   { year: 2024, value: 40.1, label: '40.1 Mt' },
-  { year: 2030, value: 26.6, label: '26.6 Mt target' },
+  { year: 2030, value: 27.6, label: '27.6 Mt target' },
 ];

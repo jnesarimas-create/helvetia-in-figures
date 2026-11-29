@@ -56,5 +56,5 @@ export const CATALOG = [
   { domain: 'Energy', indicator: 'Greenhouse-gas emissions', value: '40.1', unit: 'Mt CO2e', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
   { domain: 'Energy', indicator: 'Greenhouse-gas emissions, 1990', value: '55.2', unit: 'Mt CO2e', period: '1990', agency: 'FOEN', survey: 'GHG inventory' },
   { domain: 'Energy', indicator: 'GHG per person', value: '4.5', unit: 't CO2e / person', period: '2024', agency: 'FOEN', survey: 'GHG inventory' },
-  { domain: 'Energy', indicator: '2030 GHG target', value: '26.6', unit: 'Mt CO2e', period: '2030', agency: 'FOEN', survey: 'CO2 Act' },
+  { domain: 'Energy', indicator: '2030 GHG target', value: '27.6', unit: 'Mt CO2e', period: '2030', agency: 'FOEN', survey: 'CO2 Act' },
 ];

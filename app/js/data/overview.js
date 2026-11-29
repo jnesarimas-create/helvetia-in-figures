@@ -40,5 +40,5 @@ export const RELEASES = [
   { date: '5 Nov 2026', title: 'Unemployment 3.0% in October', detail: '141,015 registered unemployed; seasonally adjusted 3.1%; Geneva highest at 5.3%.', source: 'SECO' },
   { date: '3 Nov 2026', title: 'Consumer prices +1.5% in October', detail: 'CPI 101.7 (Dec 2025 = 100); petroleum products 40% dearer than a year earlier.', source: 'FSO' },
   { date: 'Jul 2026', title: 'Electricity balance 2025: 67.5 TWh', detail: 'Generation fell 16.7% after the record 2024; hydropower 55.5%, nuclear 27.2%, solar 11.8%.', source: 'SFOE' },
-  { date: '13 Apr 2026', title: 'Greenhouse-gas inventory 2024: 40.1 Mt', detail: 'Total CO2-equivalent, excl. land use; 27.3% below 1990; 2030 target 26.6 Mt.', source: 'FOEN' },
+  { date: '13 Apr 2026', title: 'Greenhouse-gas inventory 2024: 40.1 Mt', detail: 'Total CO2-equivalent, excl. land use; 27.3% below 1990; 2030 target 27.6 Mt.', source: 'FOEN' },
 ];

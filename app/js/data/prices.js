@@ -56,9 +56,9 @@ export const CALCULATOR = {
   importedYoy: 3.7,
   officialYoy: 1.5,
   presets: [
-    { id: 'zurich', label: 'Zurich single', spend: 4200, imported: 40, note: 'Electronics, clothes, travel' },
-    { id: 'bern', label: 'Bern family', spend: 7800, imported: 25, note: 'Mostly Swiss food and services' },
-    { id: 'ticino', label: 'Ticino retiree', spend: 3400, imported: 12, note: 'Small flat, local services' },
+    { id: 'zurich', label: 'Zurich', spend: 4200, imported: 40, note: 'Electronics, clothes, travel' },
+    { id: 'bern', label: 'Bern', spend: 7800, imported: 25, note: 'Mostly Swiss food and services' },
+    { id: 'ticino', label: 'Ticino', spend: 3400, imported: 12, note: 'Small flat, local services' },
   ],
 };
 
@@ -69,6 +69,10 @@ export const WAGES = {
   medianMonthly: 7024, // CHF gross, median, 2024 (6,788 in 2022)
   bottomDecile: 4635, // CHF, 10% earn less than this
   topDecile: 12526, // CHF, 10% earn more than this
+  // Quartiles from the same FSO LSE 2024 release (percentile table:
+  // P10 4,635, P25 5,500, P50 7,024, P75 9,300, P90 12,526).
+  bottomQuartile: 5500, // CHF, 25% earn less than this
+  topQuartile: 9300, // CHF, 25% earn more than this
   // Median gross monthly wage by major region, 2024 (FSO LSE 2024, table px-x-0304010000_204).
   regions: [
     { label: 'Zurich', value: 7502 },
