@@ -1,11 +1,11 @@
 # Helvetia in Figures — Switzerland in numbers
 
-[![Best national statistics site](https://make.fun/bounty/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
-[![Rank](https://make.fun/bounty/best-national-statistics-site-20261126-0539/jnesarimas-create/helvetia-in-figures/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
-[![Reward](https://make.fun/bounty/best-national-statistics-site-20261126-0539/jnesarimas-create/helvetia-in-figures/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+[![Best national statistics site](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+[![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/jnesarimas-create/helvetia-in-figures/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+[![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/jnesarimas-create/helvetia-in-figures/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
 
 An original national statistics site for Switzerland: population, economy,
-prices and energy, every figure with its source and year — built to Revision 2
+prices and energy, every figure with its source and year — built to Revision 2.12
 of the make.fun bounty brief (Gemini's strict audit applied).
 
 - **Overview** — 9,127,100 residents at 31 Dec 2025 (FSO, +0.8% YoY),
@@ -35,7 +35,7 @@ of the make.fun bounty brief (Gemini's strict audit applied).
 The site is plain static files under `app/` — no build step, no network
 requests, works on desktop and phone. Charts are hand-drawn SVG from the
 site's own data. Only the shell, one stylesheet and a tiny router load
-first (3 files, 4,100 bytes gzip-9); every view, chart and dataset loads
+first (3 files, 3,627 bytes gzip-9); every view, chart and dataset loads
 on demand via dynamic `import()`. Run it with `node serve.ts`
 (http://localhost:8080). Screenshots: `screenshots/` (4 shots, each
 ≤256 KiB, 0 console errors, 0 external requests).
