@@ -56,9 +56,9 @@ export function pyramidSvg(cohorts, opts = {}) {
   const maxMale = Math.max(...rows.map((c) => c.male));
   const maxFemale = Math.max(...rows.map((c) => c.female));
   const tick = (v) => `${Math.round(v / 1000)}k`;
-  out += `<text x="8" y="${h - 3}" font-size="10" fill="${MUTED}">${tick(maxMale)}</text>`
-    + `<text x="${cx}" y="${h - 3}" font-size="10" text-anchor="middle" fill="${MUTED}">0</text>`
-    + `<text x="${w - 8}" y="${h - 3}" font-size="10" text-anchor="end" fill="${MUTED}">${tick(maxFemale)}</text>`;
+  out += `<text x="8" y="${h - 3}" font-size="12" fill="${MUTED}">${tick(maxMale)}</text>`
+    + `<text x="${cx}" y="${h - 3}" font-size="12" text-anchor="middle" fill="${MUTED}">0</text>`
+    + `<text x="${w - 8}" y="${h - 3}" font-size="12" text-anchor="end" fill="${MUTED}">${tick(maxFemale)}</text>`;
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Population pyramid">${out}</svg>`;
 }
 

@@ -126,13 +126,13 @@ export function dualLineChart(a, b, opts = {}) {
   // of the line: at the left edge it collided with the CPI line, whose
   // 2019 point sits almost on zero.
   let svg = `<line x1="${padL}" y1="${y(0).toFixed(1)}" x2="${w - padR}" y2="${y(0).toFixed(1)}" stroke="#b0aca0" stroke-width="1.5"/>`
-    + `<text x="${w - padR - 4}" y="${(y(0) - 5).toFixed(1)}" font-size="11" font-weight="700" text-anchor="end" fill="${MUTED}">0%</text>`;
+    + `<text x="${w - padR - 4}" y="${(y(0) - 5).toFixed(1)}" font-size="13" font-weight="700" text-anchor="end" fill="${MUTED}">0%</text>`;
   svg += seriesPaths(a, NAVY) + seriesPaths(b, RED) + dots(a, NAVY, -5) + dots(b, RED, 5);
   a.forEach((p, i) => {
     // First and last year labels anchor inward so they are never clipped.
     const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
     const lx = i === 0 ? padL : i === n - 1 ? x(i) : x(i);
-    svg += `<text x="${lx.toFixed(1)}" y="${h - 8}" font-size="12" text-anchor="${anchor}" fill="${MUTED}">${p.year}</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${h - 8}" font-size="14" text-anchor="${anchor}" fill="${MUTED}">${p.year}</text>`;
   });
   const aLast = a[n - 1], bLast = b[n - 1];
   const lx = x(n - 1) + 8;
