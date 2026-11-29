@@ -27,7 +27,7 @@ of the make.fun bounty brief (Gemini's strict audit applied).
   6.2%, with a Switzerland / Europe toggle).
 - **Energy & climate** — 67.5 TWh generated in 2025 (SFOE, −16.7% after
   the record 81.1 TWh of 2024), 55.5% hydropower, 94.7% low-carbon,
-  43.0 Mt of greenhouse gases in 2024 (FOEN, −19% vs 1990), with a
+  43.0 Mt of greenhouse gases in 2024 (FOEN, −27.3% vs 1990), with a
   share-% / TWh toggle on the electricity mix.
 - **Data explorer** — 50 indicators, searchable, filterable by domain,
   sortable, with copy-citation per row.
