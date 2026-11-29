@@ -110,18 +110,24 @@ export function dualLineChart(a, b, opts = {}) {
     }
     return out;
   }
-  function dots(series, color) {
+  function dots(series, color, lastDx = 0) {
     return series.map((p, i) => {
       const hollow = p.forecast || p.octYoy;
-      return `<circle cx="${x(i).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="3.5" fill="${hollow ? '#fff' : color}" stroke="${color}" stroke-width="2"/>`;
+      // The two series end at nearly the same value (+1.7% vs +1.5%), so
+      // their hollow endpoint dots nearly touch: shift the last hollow dot
+      // of each series sideways (GDP left, CPI right) so they read as two.
+      const dx = hollow && i === series.length - 1 ? lastDx : 0;
+      return `<circle cx="${(x(i) + dx).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="3.5" fill="${hollow ? '#fff' : color}" stroke="${color}" stroke-width="2"/>`;
     }).join('');
   }
   // The 0% reference line: a visible rule with its own label, so the two
   // series can be read against zero at a glance (the earlier hairline was
-  // too faint to see on the cover shot).
+  // too faint to see on the cover shot). The label sits at the RIGHT end
+  // of the line: at the left edge it collided with the CPI line, whose
+  // 2019 point sits almost on zero.
   let svg = `<line x1="${padL}" y1="${y(0).toFixed(1)}" x2="${w - padR}" y2="${y(0).toFixed(1)}" stroke="#b0aca0" stroke-width="1.5"/>`
-    + `<text x="${padL}" y="${(y(0) - 5).toFixed(1)}" font-size="11" fill="${MUTED}">0%</text>`;
-  svg += seriesPaths(a, NAVY) + seriesPaths(b, RED) + dots(a, NAVY) + dots(b, RED);
+    + `<text x="${w - padR - 4}" y="${(y(0) - 5).toFixed(1)}" font-size="11" font-weight="700" text-anchor="end" fill="${MUTED}">0%</text>`;
+  svg += seriesPaths(a, NAVY) + seriesPaths(b, RED) + dots(a, NAVY, -5) + dots(b, RED, 5);
   a.forEach((p, i) => {
     // First and last year labels anchor inward so they are never clipped.
     const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';

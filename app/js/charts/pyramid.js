@@ -50,6 +50,15 @@ export function pyramidSvg(cohorts, opts = {}) {
       + `<rect x="${cx + gutter / 2}" y="${y}" width="${fw.toFixed(1)}" height="${rowH - 3}" fill="${RED}"><title>Women ${c.band}: ${fmt(c.female)}</title></rect>`
       + `<text x="${cx}" y="${y + 11}" font-size="11" font-weight="600" text-anchor="middle" fill="${INK}">${c.band}</text>`;
   });
+  // X-axis tick row: the scale maxima at the bar ends, 0 at the centre.
+  // It sits in the slack below the youngest (0–4) row, so the SVG keeps
+  // its height and the card still fits inside 390×844 on the phone shot.
+  const maxMale = Math.max(...rows.map((c) => c.male));
+  const maxFemale = Math.max(...rows.map((c) => c.female));
+  const tick = (v) => `${Math.round(v / 1000)}k`;
+  out += `<text x="8" y="${h - 3}" font-size="10" fill="${MUTED}">${tick(maxMale)}</text>`
+    + `<text x="${cx}" y="${h - 3}" font-size="10" text-anchor="middle" fill="${MUTED}">0</text>`
+    + `<text x="${w - 8}" y="${h - 3}" font-size="10" text-anchor="end" fill="${MUTED}">${tick(maxFemale)}</text>`;
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Population pyramid">${out}</svg>`;
 }
 
