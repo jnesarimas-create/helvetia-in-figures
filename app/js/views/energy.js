@@ -25,10 +25,6 @@ export function render() {
     ${statTile('94.7%', 'Low-carbon electricity', '2025 · SFOE')}
     ${statTile('40.1 Mt', 'Greenhouse gases', 'CO₂e · 2024 · FOEN · −27.3% vs 1990')}
   </div>
-  <div class="seg" role="group" aria-label="Mix units">
-    <button data-unit="pct" class="active">Share %</button>
-    <button data-unit="twh">TWh</button>
-  </div>
   <div class="grid-2" id="mix-grid"></div>
   <div class="grid-2">
     <section class="card"><h2>Greenhouse gases: 1990, 2024, 2030 target</h2>
@@ -60,24 +56,34 @@ function renderMix(unit) {
   if (!grid) return;
   grid.innerHTML = `
     <section class="card"><h2>Electricity mix, 2025</h2>
+      <div class="seg" role="group" aria-label="Mix units">
+        <button data-unit="pct" class="${unit === 'pct' ? 'active' : ''}">Share %</button>
+        <button data-unit="twh" class="${unit === 'twh' ? 'active' : ''}">TWh</button>
+      </div>
       ${donutChart(ELECTRICITY.mix2025.map((m) => ({ label: m.label, value: m.value, color: m.color, twh: m.twh })), { center: '67.5', centerLabel: 'TWh generated 2025', unit })}
       <p class="note">Generation fell 16.7% after the record 2024 — a dry year for hydropower (48.3 → 37.5 TWh). Solar kept growing to 11.8% of generation. Low-carbon: 95.6% in 2024, 94.7% in 2025.</p>
       ${sourceNote('Swiss Federal Office of Energy (SFOE), electricity balance 2025')}
     </section>
     <section class="card"><h2>Greenhouse gases by sector, 2024</h2>
       ${barChart(GHG_SECTORS.map((s) => ({ label: s.label, value: s.value, valueLabel: s.value.toFixed(1) + ' Mt', color: s.color })), { labelWidth: 190, rowHeight: 36 })}
-      <p class="note">Total 40.1 Mt CO₂e in 2024, excluding land use and international aviation &amp; shipping (5.5 Mt). Transport is the largest single source.</p>
+      <p class="note">Total 40.1 Mt CO₂e in 2024, excluding land use and international aviation &amp; shipping (5.5 Mt). Transport is the largest single source. FOEN's sector figures sum to 40.0 Mt; the 9.0 Mt Agriculture, waste &amp; other bar closes the 0.1 Mt rounding gap to the 40.1 Mt total.</p>
       ${sourceNote('Federal Office for the Environment (FOEN), greenhouse-gas inventory, April 2026')}
     </section>`;
 }
 
 export function wire() {
-  document.querySelectorAll('[data-unit]').forEach((b) => {
-    b.addEventListener('click', () => {
+  // The unit toggle lives inside the Electricity mix card, which renderMix
+  // re-renders on every toggle click — so the click is delegated to the
+  // #mix-grid element itself (it survives re-renders) instead of binding
+  // the buttons once. The active class comes from mixUnit at render time.
+  const grid = document.getElementById('mix-grid');
+  if (grid) {
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-unit]');
+      if (!b) return;
       mixUnit = b.dataset.unit;
-      document.querySelectorAll('[data-unit]').forEach((x) => x.classList.toggle('active', x === b));
       renderMix(mixUnit);
     });
-  });
+  }
   renderMix(mixUnit);
 }

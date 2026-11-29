@@ -42,7 +42,7 @@ export function render() {
           <label>Monthly spending <output id="spend-out">CHF 4,200</output>
             <input id="spend" type="range" min="1000" max="12000" step="100" value="4200">
           </label>
-          <label>Share spent on imported goods <output id="import-out">40%</output>
+          <label>Imported goods share: <output id="import-out">40%</output>
             <input id="import-share" type="range" min="0" max="60" step="1" value="40">
           </label>
           <p class="note" id="preset-note">Electronics, clothes, travel.</p>

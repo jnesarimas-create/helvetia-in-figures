@@ -52,7 +52,7 @@ export function render() {
     </tr></thead>
     <tbody>${body}</tbody>
   </table></div>
-  <p class="source">Source: Federal Statistical Office (FSO), SECO, SFOE, FOEN, OECD, World Bank, United Nations — see each row. Figures are the latest published by each office at the time this site was built, 29 November 2026.</p>`;
+  <p class="source">Source: Federal Statistical Office (FSO), SECO, SFOE, FOEN, OECD, World Bank, United Nations — see each row. Figures are the latest published by each office at the time this site was built, 29 November 2026. Greenhouse-gas sectors sum to 40.0 Mt against a 40.1 Mt total — the 0.1 Mt gap is rounding (FOEN).</p>`;
 }
 
 export function wire() {
